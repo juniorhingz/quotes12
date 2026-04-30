@@ -1,0 +1,400 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <title>Dailyboost – Daily Motivation</title>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  
+  <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.2/css/all.min.css" rel="stylesheet">
+
+  <style>
+    body {
+      margin: 0;
+      font-family: 'Poppins', sans-serif;
+      background: #0f0c29;
+      color: #fff;
+      overflow-x: hidden;
+      transition: 0.3s;
+    }
+
+    body.dark {
+      background: #121212;
+      color: #f5f5f5;
+    }
+
+    header {
+      background: rgba(0,0,0,0.5);
+      color: white;
+      padding: 15px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      position: fixed;
+      width: 100%;
+      z-index: 100;
+    }
+
+    header h1 {
+      margin: 0;
+      font-size: 1.5rem;
+    }
+
+    nav button {
+      background: none;
+      border: none;
+      color: white;
+      margin: 0 5px;
+      font-size: 16px;
+      cursor: pointer;
+    }
+
+    nav button:hover {
+      text-decoration: underline;
+    }
+
+    .container {
+      max-width: 1000px;
+      margin: auto;
+      padding: 120px 20px 50px 20px;
+    }
+
+    /* Hero Section */
+    .hero {
+      position: relative;
+      display: flex;
+      flex-direction: column;
+      justify-content: center;
+      align-items: center;
+      text-align: center;
+      height: 100vh;
+      background: linear-gradient(270deg, #ff512f, #dd2476, #24c6dc, #514a9d);
+      background-size: 800% 800%;
+      animation: gradientAnimation 20s ease infinite;
+      overflow: hidden;
+      border-radius: 15px;
+    }
+
+    @keyframes gradientAnimation {
+      0% {background-position:0% 50%;}
+      50% {background-position:100% 50%;}
+      100% {background-position:0% 50%;}
+    }
+
+    .hero::before {
+      content: '';
+      position: absolute;
+      width: 200%;
+      height: 200%;
+      background: radial-gradient(circle, rgba(255,255,255,0.1) 1px, transparent 1px);
+      background-size: 50px 50px;
+      top: -50%;
+      left: -50%;
+      animation: moveParticles 60s linear infinite;
+      z-index: 0;
+    }
+
+    @keyframes moveParticles {
+      0% {transform: translate(0,0);}
+      100% {transform: translate(50px,50px);}
+    }
+
+    .hero h1 {
+      position: relative;
+      font-size: 3rem;
+      z-index: 1;
+      text-shadow: 3px 3px 20px rgba(0,0,0,0.5);
+    }
+
+    .hero p {
+      position: relative;
+      font-size: 1.3rem;
+      margin-top: 15px;
+      z-index: 1;
+      text-shadow: 2px 2px 15px rgba(0,0,0,0.4);
+    }
+
+    .hero .cta-button {
+      position: relative;
+      margin-top: 25px;
+      padding: 12px 25px;
+      font-size: 1rem;
+      background: rgba(255,255,255,0.2);
+      color: #fff;
+      border: 2px solid #fff;
+      border-radius: 50px;
+      cursor: pointer;
+      transition: all 0.3s ease;
+      z-index: 1;
+    }
+
+    .hero .cta-button:hover {
+      background: rgba(255,255,255,0.4);
+      transform: scale(1.05);
+    }
+
+    /* Quote of the Day */
+    .quote-of-day {
+      background: rgba(255,255,255,0.1);
+      padding: 25px;
+      border-radius: 15px;
+      text-align: center;
+      margin-bottom: 30px;
+    }
+
+    body.dark .quote-of-day {
+      background: rgba(0,0,0,0.4);
+    }
+
+    .quote-of-day .quote-content {
+      font-size: 1.5rem;
+      font-style: italic;
+      margin-bottom: 10px;
+    }
+
+    .quote-of-day .quote-author {
+      font-weight: bold;
+    }
+
+    .share-buttons button {
+      margin: 5px;
+      padding: 8px 14px;
+      border: none;
+      border-radius: 20px;
+      cursor: pointer;
+      color: white;
+    }
+
+    .whatsapp { background: #25D366; }
+    .instagram { background: #E1306C; }
+    .facebook { background: #3b5998; }
+    .copy { background: #4a6fa5; }
+
+    /* Quote Library */
+    .search-bar input {
+      width: 80%;
+      padding: 12px;
+      border-radius: 25px;
+      border: 1px solid #ccc;
+      margin-bottom: 15px;
+      font-size: 1rem;
+    }
+
+    .categories {
+      display: flex;
+      flex-wrap: wrap;
+      margin-bottom: 20px;
+    }
+
+    .category {
+      margin: 5px;
+      padding: 8px 15px;
+      border-radius: 20px;
+      border: 1px solid #ccc;
+      cursor: pointer;
+      background: rgba(255,255,255,0.1);
+    }
+
+    .category.active {
+      background: #fff;
+      color: #000;
+    }
+
+    .quote-card {
+      background: rgba(255,255,255,0.1);
+      padding: 15px;
+      border-radius: 10px;
+      margin-bottom: 15px;
+    }
+
+    body.dark .quote-card {
+      background: rgba(0,0,0,0.4);
+    }
+
+    footer {
+      text-align: center;
+      padding: 20px;
+      opacity: 0.8;
+    }
+
+    .hidden {
+      display: none;
+    }
+
+    .pagination {
+      display: flex;
+      justify-content: center;
+      margin-top: 20px;
+      gap: 10px;
+    }
+
+    .pagination button {
+      padding: 5px 12px;
+      border-radius: 8px;
+      border: none;
+      cursor: pointer;
+      background: rgba(255,255,255,0.2);
+      color: #fff;
+    }
+
+    .pagination button.active {
+      background: #fff;
+      color: #000;
+    }
+  </style>
+</head>
+
+<body>
+
+<header>
+  <h1>DailySpark</h1>
+  <nav>
+    <button onclick="showHome()">Home</button>
+    <button onclick="showQuotes()">Quotes</button>
+    <button onclick="showAbout()">About</button>
+    <button onclick="toggleDark()">🌙</button>
+  </nav>
+</header>
+
+<div class="container">
+
+  <!-- HOME -->
+  <section id="homeSection">
+    <div class="hero">
+      <h1>Ignite Your Day with Inspiration</h1>
+      <p>Discover motivational quotes every day to spark your creativity, productivity, and mindset.</p>
+      <button class="cta-button" onclick="showQuotes()">Explore Quotes</button>
+    </div>
+
+    <div class="quote-of-day">
+      <h2>Quote of the Day</h2>
+      <div class="quote-content" id="dailyText"></div>
+      <div class="quote-author" id="dailyAuthor"></div>
+
+      <div class="share-buttons">
+        <button class="whatsapp" onclick="shareWhatsApp()">WhatsApp</button>
+        <button class="instagram" onclick="copyInstagram()">Instagram</button>
+        <button class="facebook" onclick="shareFacebook()">Facebook</button>
+        <button class="copy" onclick="copyQuote()">Copy</button>
+      </div>
+    </div>
+  </section>
+
+  <!-- QUOTES -->
+  <section id="quotesSection" class="hidden">
+    <input class="search-bar" placeholder="Search for quotes or authors..." oninput="searchQuotes(this.value)">
+    <div class="categories">
+      <div class="category active" onclick="filterCategory('all')">All</div>
+      <div class="category" onclick="filterCategory('success')">Success</div>
+      <div class="category" onclick="filterCategory('mindset')">Mindset</div>
+      <div class="category" onclick="filterCategory('discipline')">Discipline</div>
+      <div class="category" onclick="filterCategory('happiness')">Happiness</div>
+    </div>
+    <div id="quotesList"></div>
+    <div class="pagination" id="pagination"></div>
+  </section>
+
+  <!-- ABOUT -->
+  <section id="aboutSection" class="hidden">
+    <h2>About Dailyboost</h2>
+    <p>Dailyboost is a motivational quotes website created to inspire people every day through powerful words and positive thinking.</p>
+    <p>Whether you're working on your mindset, chasing success, building discipline, or seeking happiness — DailySpark is here for you.</p>
+    <p>Quotes refresh daily to keep motivation alive.</p>
+  </section>
+
+</div>
+
+<footer>
+  © 2026 Dailyboost • @elmatadojr
+</footer>
+
+<script>
+let allQuotes = []; // this will load from quotes.json
+let currentQuotes = [];
+let dailyQuote = null;
+let currentPage = 1;
+const quotesPerPage = 10;
+
+// Load quotes.json
+fetch('quotes.json')
+  .then(res => res.json())
+  .then(data => {
+    allQuotes = data;
+    currentQuotes = allQuotes;
+    loadDailyQuote();
+    renderQuotes();
+    renderPagination();
+  });
+
+// Daily quote
+function loadDailyQuote() {
+  const day = new Date().getDate();
+  dailyQuote = allQuotes[day % allQuotes.length];
+  document.getElementById('dailyText').textContent = dailyQuote.text;
+  document.getElementById('dailyAuthor').textContent = '— ' + dailyQuote.author;
+}
+
+// Pagination
+function renderQuotes() {
+  const list = document.getElementById('quotesList');
+  list.innerHTML = '';
+  let start = (currentPage-1) * quotesPerPage;
+  let end = start + quotesPerPage;
+  currentQuotes.slice(start, end).forEach(q => {
+    list.innerHTML += `
+      <div class="quote-card">
+        <div class="quote-text">"${q.text}"</div>
+        <div class="quote-card-author">— ${q.author}</div>
+        <div class="quote-card-category">${q.category}</div>
+      </div>
+    `;
+  });
+}
+
+function renderPagination() {
+  const totalPages = Math.ceil(currentQuotes.length / quotesPerPage);
+  const container = document.getElementById('pagination');
+  container.innerHTML = '';
+  for(let i=1;i<=totalPages;i++){
+    const btn = document.createElement('button');
+    btn.textContent = i;
+    if(i === currentPage) btn.classList.add('active');
+    btn.onclick = () => { currentPage = i; renderQuotes(); renderPagination(); };
+    container.appendChild(btn);
+  }
+}
+
+// Search & Filter
+function filterCategory(cat) {
+  currentPage = 1;
+  currentQuotes = (cat==='all') ? allQuotes : allQuotes.filter(q => q.category===cat);
+  renderQuotes();
+  renderPagination();
+  document.querySelectorAll('.category').forEach(el => el.classList.remove('active'));
+  event.target.classList.add('active');
+}
+
+function searchQuotes(text) {
+  currentPage = 1;
+  text = text.toLowerCase();
+  currentQuotes = allQuotes.filter(q => q.text.toLowerCase().includes(text) || q.author.toLowerCase().includes(text) || q.category.toLowerCase().includes(text));
+  renderQuotes();
+  renderPagination();
+}
+
+// Social Share
+function shareWhatsApp() { window.open("https://wa.me/?text="+encodeURIComponent(dailyQuote.text + " — " + dailyQuote.author), "_blank"); }
+function copyInstagram() { navigator.clipboard.writeText(dailyQuote.text + " — " + dailyQuote.author); alert("Copied! Paste it on Instagram."); }
+function shareFacebook() { window.open("https://www.facebook.com/sharer/sharer.php?quote="+encodeURIComponent(dailyQuote.text + " — " + dailyQuote.author), "_blank"); }
+function copyQuote() { navigator.clipboard.writeText(dailyQuote.text + " — " + dailyQuote.author); alert("Quote copied!"); }
+
+// Navigation
+function showHome(){document.getElementById('homeSection').classList.remove('hidden');document.getElementById('quotesSection').classList.add('hidden');document.getElementById('aboutSection').classList.add('hidden');}
+function showQuotes(){document.getElementById('homeSection').classList.add('hidden');document.getElementById('quotesSection').classList.remove('hidden');document.getElementById('aboutSection').classList.add('hidden');}
+function showAbout(){document.getElementById('homeSection').classList.add('hidden');document.getElementById('quotesSection').classList.add('hidden');document.getElementById('aboutSection').classList.remove('hidden');}
+
+// Dark mode
+function toggleDark(){document.body.classList.toggle('dark');}
+</script>
+
+</body>
+</html>
